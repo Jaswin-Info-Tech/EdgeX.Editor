@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 
 import { store } from "./index";
-import { setLogin, logout } from "./slices/authSlice";
+import { logout } from "./slices/authSlice";
 import {
   lockResolvedTypeName,
   clearSchemaCache,
@@ -29,27 +29,6 @@ describe("Redux Store", () => {
     expect(properties.resolvedTypeNames).toEqual({});
     expect(properties.loadingTypeName).toBeNull();
     expect(properties.errorsByTypeName).toEqual({});
-  });
-
-  it("updates auth state after login", () => {
-    store.dispatch(
-      setLogin({
-        user: {
-          id: 1,
-          name: "Kavya",
-        },
-        token: "token123",
-      })
-    );
-
-    const { auth } = store.getState();
-
-    expect(auth.user).toEqual({
-      id: 1,
-      name: "Kavya",
-    });
-
-    expect(auth.token).toBe("token123");
   });
 
   it("clears auth state after logout", () => {

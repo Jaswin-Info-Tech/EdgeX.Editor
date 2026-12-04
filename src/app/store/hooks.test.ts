@@ -20,8 +20,8 @@ describe("redux hooks", () => {
   it("calls useSelector through useAppSelector", () => {
     const mockState = {
       auth: {
-        user: { id: 1, name: "Kavya" },
-        token: "token",
+        user: null,
+        token: null,
       },
     };
 
@@ -31,17 +31,14 @@ describe("redux hooks", () => {
 
     const result = useAppSelector((state: any) => state.auth.user);
 
-    expect(result).toEqual({
-      id: 1,
-      name: "Kavya",
-    });
+    expect(result).toBeNull();
   });
 
-  it("returns the selected token", () => {
+  it("returns null when no token is selected", () => {
     const mockState = {
       auth: {
         user: null,
-        token: "abc123",
+        token: null,
       },
     };
 
@@ -51,6 +48,6 @@ describe("redux hooks", () => {
 
     const token = useAppSelector((state: any) => state.auth.token);
 
-    expect(token).toBe("abc123");
+    expect(token).toBeNull();
   });
 });

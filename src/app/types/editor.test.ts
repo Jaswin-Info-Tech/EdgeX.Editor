@@ -139,7 +139,7 @@ describe("Type Definitions", () => {
     const meta: PlanMeta = {
       name: "Plan",
       description: "Description",
-      author: "Kavya",
+      author: "Test Author",
       version: "1.0",
       dutName: "DUT",
       dutSerial: "123",
@@ -147,7 +147,7 @@ describe("Type Definitions", () => {
       dutFirmware: "1.0",
     };
 
-    expect(meta.author).toBe("Kavya");
+    expect(meta.author).toBe("Test Author");
   });
 
   it("creates a valid CtxMenu", () => {

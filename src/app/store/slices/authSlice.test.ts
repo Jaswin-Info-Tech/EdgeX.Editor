@@ -2,6 +2,12 @@ import { describe, expect, it, beforeEach, vi } from 'vitest'
 
 import authReducer, { setLogin, logout } from './authSlice'
 
+const testUser = {
+  id: 1,
+  name: 'Test User',
+}
+const testToken = 'test-token'
+
 describe('authSlice', () => {
   beforeEach(() => {
     localStorage.clear()
@@ -21,28 +27,19 @@ describe('authSlice', () => {
     const state = authReducer(
       undefined,
       setLogin({
-        user: {
-          id: 1,
-          name: 'Kavya',
-        },
-        token: 'test-token',
+        user: testUser,
+        token: testToken,
       })
     )
 
-    expect(state.user).toEqual({
-      id: 1,
-      name: 'Kavya',
-    })
-    expect(state.token).toBe('test-token')
+    expect(state.user).toEqual(testUser)
+    expect(state.token).toBe(testToken)
   })
 
   it('clears the user and token on logout', () => {
     const initialState = {
-      user: {
-        id: 1,
-        name: 'Kavya',
-      },
-      token: 'test-token',
+      user: testUser,
+      token: testToken,
     }
 
     const removeItemSpy = vi.spyOn(Storage.prototype, 'removeItem')
@@ -56,11 +53,8 @@ describe('authSlice', () => {
 
   it('does not change state for an unknown action', () => {
     const initialState = {
-      user: {
-        id: 1,
-        name: 'Kavya',
-      },
-      token: 'test-token',
+      user: testUser,
+      token: testToken,
     }
 
     const state = authReducer(initialState, {
@@ -72,20 +66,14 @@ describe('authSlice', () => {
 
   it('creates the correct setLogin action', () => {
     const action = setLogin({
-      user: {
-        id: 1,
-        name: 'Kavya',
-      },
-      token: 'test-token',
+      user: testUser,
+      token: testToken,
     })
 
     expect(action.type).toBe('auth/setLogin')
     expect(action.payload).toEqual({
-      user: {
-        id: 1,
-        name: 'Kavya',
-      },
-      token: 'test-token',
+      user: testUser,
+      token: testToken,
     })
   })
 
